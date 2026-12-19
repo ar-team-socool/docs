@@ -257,6 +257,39 @@ Open that game yourself once, wait for its main screen, then close it.
 3. Close the game. If it does not close, end it in Task Manager with [these steps](#startup-fivem-running).
 4. Go back to AR Launcher and press **Try again**.
 
+#### The same message after opening the game [#fivem-renamed]
+
+AR Launcher starts the game only from the file named `FiveM.exe` or `RedM.exe` in the game's folder. If that
+file was renamed, AR Launcher cannot find the game, even though the game still opens by itself. Common names:
+
+- `FiveM (1).exe`, from downloading the installer again into the same folder
+- `FiveM .exe`, from deleting only `(1)` and leaving the space before `.exe`
+- `FiveM.exe.exe`, from typing `.exe` while Windows hides file name extensions
+
+One command renames it back.
+
+1. Close the game. If it does not close, end it in Task Manager with [these steps](#startup-fivem-running).
+2. Press the **Windows** key, type `PowerShell` and open **Windows PowerShell**. It does not need to run as
+   administrator.
+3. Paste the command for your game and press **Enter**. It renames the game's program file back to the right
+   name, only when the folder has no file with that name yet, and touches no other file.
+
+   FiveM
+
+   ```powershell
+   $loc = (Get-ItemProperty 'HKCU:\Software\CitizenFX\FiveM').'Last Run Location'; $dir = Split-Path $loc.TrimEnd('\') -Parent; if (-not (Test-Path -LiteralPath (Join-Path $dir 'FiveM.exe'))) { Get-ChildItem -LiteralPath $dir -Filter 'FiveM*.exe' | Where-Object { $_.Length -gt 1MB } | Select-Object -First 1 | Rename-Item -NewName 'FiveM.exe' }; Get-ChildItem -LiteralPath $dir -Filter 'FiveM*' | Select-Object Name, Length
+   ```
+
+   RedM
+
+   ```powershell
+   $loc = (Get-ItemProperty 'HKCU:\Software\CitizenFX\RedM').'Last Run Location'; $dir = Split-Path $loc.TrimEnd('\') -Parent; if (-not (Test-Path -LiteralPath (Join-Path $dir 'RedM.exe'))) { Get-ChildItem -LiteralPath $dir -Filter 'RedM*.exe' | Where-Object { $_.Length -gt 1MB } | Select-Object -First 1 | Rename-Item -NewName 'RedM.exe' }; Get-ChildItem -LiteralPath $dir -Filter 'RedM*' | Select-Object Name, Length
+   ```
+
+4. The list the command prints must have a `FiveM.exe` or `RedM.exe` line. If it does not,
+   [send your log file to the team](/en/ar-launcher/send-log) with a screenshot of that list.
+5. Go back to AR Launcher and press **Try again**.
+
 ### GTA V's settings file was not found [#startup-gta-settings]
 
 The settings file was not found, or could not be read: start the game through FiveM once so it writes its

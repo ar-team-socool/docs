@@ -231,6 +231,38 @@ Smart App Control เป็นระบบป้องกันของ Windows
 3. ปิดเกม ถ้าปิดไม่ได้ ให้ปิดจาก Task Manager ตาม[ขั้นตอนนี้](#startup-fivem-running)
 4. กลับไปที่ AR Launcher แล้วกด **ลองอีกครั้ง**
 
+#### เปิดเกมแล้วยังขึ้นข้อความเดิม [#fivem-renamed]
+
+AR Launcher เปิดเกมจากไฟล์ชื่อ `FiveM.exe` หรือ `RedM.exe` ในโฟลเดอร์ของเกมเท่านั้น ถ้าไฟล์นี้ถูกเปลี่ยนชื่อ
+AR Launcher จะหาเกมไม่พบ แม้จะเปิดเกมเองได้ตามปกติ ชื่อที่พบบ่อยคือ
+
+- `FiveM (1).exe` เกิดจากดาวน์โหลดตัวติดตั้งซ้ำลงโฟลเดอร์เดิม
+- `FiveM .exe` เกิดจากลบแค่ `(1)` ออก แต่ช่องว่างหน้า `.exe` ยังอยู่
+- `FiveM.exe.exe` เกิดจากพิมพ์ `.exe` ต่อท้ายตอนที่ Windows ซ่อนนามสกุลไฟล์อยู่
+
+เปลี่ยนชื่อกลับได้ด้วยคำสั่งเดียว
+
+1. ปิดเกม ถ้าปิดไม่ได้ ให้ปิดจาก Task Manager ตาม[ขั้นตอนนี้](#startup-fivem-running)
+2. กดปุ่ม **Windows** พิมพ์ `PowerShell` แล้วเปิด **Windows PowerShell** ไม่ต้องเปิดแบบผู้ดูแลระบบ
+3. วางคำสั่งของเกมที่เล่นแล้วกด **Enter** คำสั่งจะเปลี่ยนชื่อไฟล์โปรแกรมของเกมกลับเป็นชื่อที่ถูกต้อง
+   เฉพาะเมื่อในโฟลเดอร์ยังไม่มีไฟล์ชื่อนั้น และไม่แตะไฟล์อื่น
+
+   FiveM
+
+   ```powershell
+   $loc = (Get-ItemProperty 'HKCU:\Software\CitizenFX\FiveM').'Last Run Location'; $dir = Split-Path $loc.TrimEnd('\') -Parent; if (-not (Test-Path -LiteralPath (Join-Path $dir 'FiveM.exe'))) { Get-ChildItem -LiteralPath $dir -Filter 'FiveM*.exe' | Where-Object { $_.Length -gt 1MB } | Select-Object -First 1 | Rename-Item -NewName 'FiveM.exe' }; Get-ChildItem -LiteralPath $dir -Filter 'FiveM*' | Select-Object Name, Length
+   ```
+
+   RedM
+
+   ```powershell
+   $loc = (Get-ItemProperty 'HKCU:\Software\CitizenFX\RedM').'Last Run Location'; $dir = Split-Path $loc.TrimEnd('\') -Parent; if (-not (Test-Path -LiteralPath (Join-Path $dir 'RedM.exe'))) { Get-ChildItem -LiteralPath $dir -Filter 'RedM*.exe' | Where-Object { $_.Length -gt 1MB } | Select-Object -First 1 | Rename-Item -NewName 'RedM.exe' }; Get-ChildItem -LiteralPath $dir -Filter 'RedM*' | Select-Object Name, Length
+   ```
+
+4. รายการที่คำสั่งแสดงต้องมีบรรทัด `FiveM.exe` หรือ `RedM.exe` ถ้าไม่มี ให้[ส่งไฟล์ log ให้ทีมงาน](/th/ar-launcher/send-log)
+   พร้อมภาพหน้าจอของรายการนี้
+5. กลับไปที่ AR Launcher แล้วกด **ลองอีกครั้ง**
+
 ### ไม่พบไฟล์ตั้งค่าของ GTA V [#startup-gta-settings]
 
 ไม่พบไฟล์ตั้งค่า หรือไฟล์อ่านไม่ได้: เปิดเกมผ่าน FiveM หนึ่งครั้งเพื่อให้เกมเขียนไฟล์ตั้งค่าใหม่
